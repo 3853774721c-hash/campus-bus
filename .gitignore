@@ -1,0 +1,11 @@
+# 自动生成的测试产物（`tests\run-tests.bat` 可重新跑出来）
+tests/_cpp-engine.json
+tests/_ui-verify.json
+tests/_ui-*.png
+tests/_offline-verify.json
+tests/_offline-*.png
+
+# 临时/日志
+*.log
+*.tmp
+build/
