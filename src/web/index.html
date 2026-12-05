@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>校园校车 · 就近顺路呼叫 Demo</title>
+<link rel="stylesheet" href="vendor/leaflet.css" />
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    color: #0f172a; background: #eef2f7;
+  }
+  .app { display: flex; height: 100vh; overflow: hidden; }
+
+  /* ---------------- 地图 ---------------- */
+  .map-wrap { position: relative; flex: 1; min-width: 0; }
+  /* 底图兜底：即使 OSM 瓦片加载失败，也能看到网格化的校园底图 */
+  #map {
+    position: absolute; inset: 0; background-color: #e9eff6;
+    background-image:
+      linear-gradient(rgba(148, 174, 204, .28) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 174, 204, .28) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .map-hint {
+    position: absolute; left: 50%; top: 12px; transform: translateX(-50%);
+    z-index: 500; background: rgba(15, 23, 42, .86); color: #fff;
+    padding: 7px 16px; border-radius: 999px; font-size: 13px; white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, .25); pointer-events: none;
+  }
+  .legend {
+    position: absolute; left: 12px; bottom: 12px; z-index: 500;
+    background: rgba(255, 255, 255, .94); border: 1px solid #dbe3ec; border-radius: 10px;
+    padding: 6px 9px; font-size: 10.5px; line-height: 1.75; color: #334155;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, .1); max-width: 46%;
+  }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+  .legend .ln { display: inline-block; width: 16px; height: 0; border-top: 3px solid; margin-right: 6px; vertical-align: 3px; }
+
+  /* 底图切换（左上角，避开 Leaflet 缩放控件） */
+  .basemap-switch {
+    position: absolute; left: 56px; top: 10px; z-index: 600;
+    display: flex; gap: 4px; background: rgba(255, 255, 255, .94);
+    border: 1px solid #dbe3ec; border-radius: 9px; padding: 4px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, .12);
+  }
+  .bm-btn {
+    font: inherit; font-size: 11.5px; padding: 4px 9px; border-radius: 6px; cursor: pointer;
+    border: 1px solid transparent; background: transparent; color: #475569;
+  }
+  .bm-btn:hover { background: #eef4ff; }
+  .bm-btn.active { background: #2563eb; color: #fff; font-weight: 600; }
+
+  /* ---------------- 右侧面板 ---------------- */
+  .panel {
+    width: 412px; flex: none; background: #f4f7fb; border-left: 1px solid #dbe3ec;
+    overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .panel::-webkit-scrollbar { width: 8px; }
+  .panel::-webkit-scrollbar-thumb { background: #c9d4e2; border-radius: 4px; }
+
+  .p-head h1 { margin: 2px 2px 4px; font-size: 17px; letter-spacing: -.2px; }
+  .p-head p { margin: 0 2px; font-size: 11.5px; color: #64748b; }
+
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 11px 12px; }
+  .card-h { font-size: 12.5px; font-weight: 700; color: #0f172a; margin-bottom: 9px; display: flex; justify-content: space-between; align-items: center; }
+  .card-h .muted { font-weight: 400; font-size: 11px; color: #94a3b8; }
+
+  .seg { display: flex; gap: 6px; margin-bottom: 9px; }
+  .seg-btn {
+    flex: 1; padding: 7px 6px; font-size: 12px; border-radius: 8px; cursor: pointer;
+    border: 1px solid #cbd5e1; background: #f8fafc; color: #475569; transition: .15s;
+  }
+  .seg-btn:hover { background: #eef4ff; }
+  .seg-btn.active { background: #2563eb; border-color: #2563eb; color: #fff; font-weight: 600; }
+
+  .kv { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; padding: 3px 0; border-bottom: 1px dashed #eef2f7; }
+  .kv:last-of-type { border-bottom: none; }
+  .kv span { color: #64748b; flex: none; }
+  .kv b { font-weight: 600; text-align: right; word-break: break-all; }
+  .warn { color: #dc2626; }
+
+  select, input[type="number"] {
+    font: inherit; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+    padding: 6px 8px; background: #fff; color: #0f172a; outline: none;
+  }
+  select { width: 100%; margin-top: 6px; }
+  select:focus, input[type="number"]:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, .12); }
+
+  .params { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .params label { font-size: 11px; color: #64748b; display: flex; flex-direction: column; gap: 3px; }
+  .params input { width: 100%; }
+  .dm-hint { font-size: 10.5px; color: #94a3b8; line-height: 1.5; margin: -2px 0 8px; }
+  .adv { margin-top: 8px; }
+  .adv summary { font-size: 11.5px; color: #2563eb; cursor: pointer; user-select: none; }
+  .adv .params { margin-top: 7px; }
+
+  button.primary {
+    width: 100%; padding: 11px; font-size: 14px; font-weight: 700; color: #fff; cursor: pointer;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8); border: none; border-radius: 10px;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, .28); transition: .15s;
+  }
+  button.primary:hover { filter: brightness(1.06); }
+  button.primary:active { transform: translateY(1px); }
+  .row { display: flex; gap: 6px; margin-top: 7px; }
+  button.ghost {
+    flex: 1; padding: 6px; font-size: 11.5px; cursor: pointer; color: #475569;
+    background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 8px;
+  }
+  button.ghost:hover { background: #e6edf6; }
+
+  .msg { font-size: 12px; margin-top: 8px; line-height: 1.6; color: #475569; }
+  .msg.err { color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 7px 9px; }
+  .msg.ok { color: #166534; background: #f0fdf4; border: 1px solid #bbe7c8; border-radius: 8px; padding: 7px 9px; }
+
+  .result { display: flex; flex-direction: column; gap: 8px; }
+  .empty { font-size: 12px; color: #94a3b8; padding: 10px 2px; text-align: center; }
+  .banner {
+    font-size: 12px; color: #0b3d91; background: #eaf1ff; border: 1px solid #c7d9ff;
+    border-radius: 9px; padding: 8px 10px; line-height: 1.55;
+  }
+  .banner b { font-size: 13px; }
+  .sub-h { font-size: 11.5px; color: #94a3b8; margin: 4px 0 -2px; }
+
+  .cand {
+    border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px 10px; background: #fff;
+    cursor: pointer; transition: .15s; position: relative;
+  }
+  .cand:hover { border-color: #93b4f7; background: #fbfdff; }
+  .cand.active { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, .12); }
+  .cand.dim { background: #fafbfc; opacity: .92; }
+  .cand-head { display: flex; align-items: center; gap: 6px; font-size: 12.5px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  .cand-name { font-weight: 700; }
+  .rank { font-size: 10px; color: #fff; background: #2563eb; border-radius: 5px; padding: 1px 5px; font-weight: 700; }
+  .tag { font-size: 10.5px; padding: 1px 6px; border-radius: 5px; font-weight: 600; }
+  .tag.good { color: #047857; background: #d9f7e8; }
+  .tag.warn { color: #b45309; background: #fdf0d8; }
+  .tag.bad { color: #b91c1c; background: #fde8e8; }
+  .score { margin-left: auto; font-size: 11px; color: #64748b; font-variant-numeric: tabular-nums; }
+  .metrics { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 6px; font-size: 11px; color: #475569; }
+  .metrics b { color: #0f172a; font-variant-numeric: tabular-nums; }
+  .reason { margin-top: 6px; font-size: 11.5px; color: #475569; line-height: 1.55; }
+  .reason .li { display: block; }
+
+  .station-list { margin-top: 9px; display: flex; flex-direction: column; gap: 4px; max-height: 220px; overflow-y: auto; }
+  .st-row { display: flex; align-items: center; gap: 6px; font-size: 11.5px; padding: 3px 6px; border-radius: 7px; background: #f8fafc; }
+  .st-row .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .st-row .badge { font-size: 9.5px; color: #7c3aed; background: #f3e8ff; border-radius: 4px; padding: 0 4px; }
+  .mini { font-size: 10.5px; padding: 2px 6px; border-radius: 5px; border: 1px solid #dbe3ec; background: #fff; cursor: pointer; color: #475569; }
+  .mini:hover { background: #eef4ff; border-color: #93b4f7; }
+  .mini.del:hover { background: #fef2f2; border-color: #fca5a5; color: #b91c1c; }
+
+  .switch { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #475569; cursor: pointer; }
+  .switch input { width: 15px; height: 15px; accent-color: #2563eb; cursor: pointer; }
+  .hidden { display: none !important; }
+  .fatal {
+    position: absolute; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center;
+    padding: 24px; background: #f8fafc;
+  }
+  .fatal-box {
+    max-width: 560px; background: #fff; border: 1px solid #fecaca; border-left: 4px solid #dc2626;
+    border-radius: 12px; padding: 18px 20px; box-shadow: 0 10px 30px rgba(15, 23, 42, .12);
+    font-size: 13px; line-height: 1.75; color: #334155;
+  }
+  .fatal-box h3 { margin: 0 0 8px; font-size: 15px; color: #b91c1c; }
+  .fatal-box code { background: #f1f5f9; border-radius: 4px; padding: 1px 5px; font-size: 12px; }
+  .fatal-box ul { margin: 8px 0 0; padding-left: 20px; }
+
+  /* ---------------- 地图元素 ---------------- */
+  .bus-div { background: none; border: none; }
+  .bus-ico { position: relative; width: 36px; height: 36px; }
+  .bus-dir { position: absolute; inset: 0; transition: transform .45s linear; }
+  .bus-dir::after {
+    content: ""; position: absolute; left: 50%; top: 0; transform: translate(-50%, -4px);
+    border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 9px solid #0f172a;
+  }
+  .bus-core {
+    position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px;
+    border-radius: 50%; border: 2px solid #fff; box-shadow: 0 2px 7px rgba(15, 23, 42, .45);
+    color: #fff; font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+  }
+  .bus-ico.full .bus-core { opacity: .55; border-style: dashed; }
+  .hide-labels .bus-tag { display: none; }
+  .bus-tag {
+    position: absolute; left: 50%; top: 100%; transform: translateX(-50%);
+    font-size: 9px; font-weight: 700; color: #0f172a; background: rgba(255, 255, 255, .85);
+    border-radius: 3px; padding: 0 2px; white-space: nowrap;
+  }
+  .pin-div { background: none; border: none; }
+  .pin {
+    width: 26px; height: 26px; border-radius: 50% 50% 50% 4px; transform: rotate(-45deg);
+    display: flex; align-items: center; justify-content: center; color: #fff; font-size: 11px;
+    font-weight: 700; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+  }
+  .pin span { transform: rotate(45deg); display: block; }
+  .st-tip {
+    background: rgba(255, 255, 255, .92); border: 1px solid #cbd5e1; color: #0f172a;
+    font-size: 10px; padding: 0 4px; border-radius: 4px; box-shadow: none; font-weight: 600;
+  }
+  .st-tip::before { display: none; }
+  .pickup-tip {
+    background: #2563eb; color: #fff; border: none; font-size: 10px; font-weight: 700;
+    padding: 1px 6px; border-radius: 999px; box-shadow: 0 2px 6px rgba(37, 99, 235, .4);
+  }
+  .pickup-tip::before { display: none; }
+
+  @media (max-width: 940px) {
+    .app { flex-direction: column; }
+    .map-wrap { flex: none; height: 46%; }
+    .panel { width: auto; height: 54%; border-left: none; border-top: 1px solid #dbe3ec; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="map-wrap">
+    <div id="map"></div>
+    <div class="map-hint" id="mapHint">点击地图设置「我的位置」</div>
+    <div class="basemap-switch" id="basemapSwitch">
+      <button class="bm-btn active" data-base="tdt">天地图</button>
+      <button class="bm-btn" data-base="tdtsat">天地图影像</button>
+      <button class="bm-btn" data-base="osm">OSM</button>
+      <button class="bm-btn" data-base="esri">Esri影像</button>
+    </div>
+    <div class="fatal hidden" id="fatal">
+      <div class="fatal-box">
+        <h3>地图组件没有加载成功</h3>
+        <div id="fatalDetail"></div>
+      </div>
+    </div>
+    <div class="legend">
+      <div><i style="background:#2563eb"></i>校车（箭头为行驶方向）</div>
+      <div><i style="background:#0ea5e9"></i>固定站点 <i style="background:#a855f7;margin-left:8px"></i>新增站点</div>
+      <div><span class="ln" style="border-color:#16a34a"></span>步行段 <span class="ln" style="border-color:#2563eb;margin-left:8px"></span>接驾段 <span class="ln" style="border-color:#f59e0b;margin-left:8px"></span>行程段</div>
+      <div><span class="ln" style="border-color:#94a3b8"></span>校园道路（模拟路网） <span class="ln" style="border-color:#10b981;border-top-style:dashed;margin-left:8px"></span>步行半径圈</div>
+    </div>
+  </div>
+
+  <aside class="panel">
+    <header class="p-head">
+      <h1>校园校车 · 就近顺路呼叫</h1>
+      <p><b id="campusTitle">校园校区</b> · 真实底图：天地图（CGCS2000≈WGS84）· C++ 引擎 + 本地服务（站点为真实校园地标，环线为示意）</p>
+    </header>
+
+    <section class="card">
+      <div class="card-h">① 起点与目的地</div>
+      <div class="seg">
+        <button class="seg-btn active" id="modePickup" data-mode="pickup">点击地图设「我的位置」</button>
+        <button class="seg-btn" id="modeDest" data-mode="dest">点击地图设「目的地」</button>
+      </div>
+      <div class="kv"><span>我的位置</span><b id="infoPickup">未设置</b></div>
+      <div class="kv"><span>目的地</span><b id="infoDest">未设置</b></div>
+      <div class="kv"><span>步行圈内站点</span><b id="infoStations">—</b></div>
+      <select id="destSelect"><option value="">从站点列表选择目的地…</option></select>
+    </section>
+
+    <section class="card">
+      <div class="card-h">② 调度参数 <span class="muted">修改后自动重算</span></div>
+      <div class="seg" id="distModeSeg">
+        <button class="seg-btn active" data-distmode="1">路网距离（默认）</button>
+        <button class="seg-btn" data-distmode="0">直线距离</button>
+      </div>
+      <div class="dm-hint" id="distModeHint">接驾 / 绕行 / 行程按模拟路网里程计算；步行段仍按直线距离</div>
+      <div class="params">
+        <label>乘客步行距离 (m)<input type="number" id="p_walkRadius" min="20" max="600" step="10" /></label>
+        <label>最大接驾距离 (m)<input type="number" id="p_maxPickupDistance" min="100" max="3000" step="50" /></label>
+        <label>近距接驾阈值 (m)<input type="number" id="p_nearPickupDistance" min="50" max="1500" step="50" /></label>
+        <label>最大允许绕行 (m)<input type="number" id="p_maxDetour" min="50" max="3000" step="50" /></label>
+        <label>顺路夹角阈值 (°)<input type="number" id="p_angleThreshold" min="10" max="180" step="5" /></label>
+      </div>
+      <details class="adv">
+        <summary>高级参数</summary>
+        <div class="params">
+          <label>目的地邻近半径 (m)<input type="number" id="p_nearDestRadius" min="30" max="600" step="10" /></label>
+          <label>顺路奖励<input type="number" id="p_onRouteBonus" min="0" max="2000" step="50" /></label>
+          <label>不顺路惩罚<input type="number" id="p_offRoutePenalty" min="0" max="2000" step="50" /></label>
+        </div>
+      </details>
+    </section>
+
+    <section class="card">
+      <button class="primary" id="callBtn">呼叫校车</button>
+      <div class="row">
+        <button class="ghost" id="resetBtn">重置模拟</button>
+        <button class="ghost" id="pauseBtn">暂停车辆</button>
+      </div>
+      <div class="msg" id="callMsg"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-h">③ 推荐结果</div>
+      <div class="result" id="result"><div class="empty">设置起点与目的地后点击「呼叫校车」</div></div>
+    </section>
+
+    <section class="card">
+      <div class="card-h">开发者模式 <span class="muted">站点可增删改</span></div>
+      <label class="switch"><input type="checkbox" id="devToggle" /><span>开启后点击地图可添加站点</span></label>
+      <div class="station-list" id="stationList"></div>
+      <div class="row">
+        <button class="ghost" id="pickerBtn">打开坐标采集页（校准站点位置）</button>
+      </div>
+    </section>
+  </aside>
+</div>
+
+<script src="vendor/leaflet.js"></script>
+<script>
+  /* 本地 Leaflet 缺失时，自动回退到 CDN */
+  if (!window.L) {
+    document.write('<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"><\/script>');
+  }
+</script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>站点坐标采集 · 校园校车</title>
+<link rel="stylesheet" href="vendor/leaflet.css" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; color: #0f172a; }
+  .app { display: flex; height: 100vh; overflow: hidden; }
+  #map { flex: 1; min-width: 0; background: #e9eff6; }
+  .panel { width: 372px; flex: none; background: #f4f7fb; border-left: 1px solid #dbe3ec; display: flex; flex-direction: column; }
+  .p-head { padding: 12px 14px 8px; border-bottom: 1px solid #dbe3ec; background: #fff; }
+  .p-head h1 { margin: 0 0 4px; font-size: 16px; }
+  .p-head p { margin: 0; font-size: 11.5px; color: #64748b; line-height: 1.6; }
+  .tools { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid #dbe3ec; background: #fff; flex-wrap: wrap; }
+  .tools button, .tools select {
+    font: inherit; font-size: 12px; padding: 6px 10px; border-radius: 8px; cursor: pointer;
+    border: 1px solid #cbd5e1; background: #f8fafc; color: #334155;
+  }
+  .tools button.primary2 { background: #2563eb; border-color: #2563eb; color: #fff; font-weight: 600; }
+  .tools button:hover { background: #eef4ff; }
+  .tools button.primary2:hover { background: #1d4ed8; }
+  .hint { padding: 8px 14px; font-size: 11px; color: #64748b; line-height: 1.6; background: #fff7ed; border-bottom: 1px solid #fed7aa; }
+  .hint b { color: #b45309; }
+  .list { flex: 1; overflow-y: auto; padding: 8px 10px 14px; }
+  .st-row {
+    display: flex; align-items: center; gap: 7px; padding: 6px 8px; margin-bottom: 5px;
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 9px; font-size: 12px;
+  }
+  .st-row.sel { border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37, 99, 235, .14); }
+  .st-row .idx { width: 20px; height: 20px; border-radius: 50%; background: #2563eb; color: #fff; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; }
+  .st-row.sel .idx { background: #0d9488; }
+  .st-row .nm { width: 96px; font-size: 11.5px; border: 1px solid #e2e8f0; border-radius: 6px; padding: 3px 5px; }
+  .st-row .co { flex: 1; font-size: 10.5px; color: #64748b; font-variant-numeric: tabular-nums; line-height: 1.4; }
+  .st-row .pick { font-size: 10.5px; padding: 3px 6px; border-radius: 5px; border: 1px solid #dbe3ec; background: #fff; cursor: pointer; color: #2563eb; }
+  .st-row .pick:hover { background: #eef4ff; }
+  .st-row .del { font-size: 10.5px; padding: 3px 6px; border-radius: 5px; border: 1px solid #fecaca; background: #fff; cursor: pointer; color: #b91c1c; }
+  .st-row .del:hover { background: #fef2f2; }
+  .foot { padding: 8px 14px; border-top: 1px solid #dbe3ec; font-size: 10.5px; color: #94a3b8; background: #fff; line-height: 1.6; }
+  .st-tip { background: rgba(255,255,255,.95); border: 1px solid #cbd5e1; font-size: 10px; padding: 0 4px; border-radius: 4px; font-weight: 700; }
+  .st-tip::before { display: none; }
+  .pin { width: 24px; height: 24px; border-radius: 50% 50% 50% 4px; transform: rotate(-45deg); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 10px; font-weight: 700; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+  .pin span { transform: rotate(45deg); display: block; }
+  .pin-div { background: none; border: none; }
+  @media (max-width: 900px) { .app { flex-direction: column; } #map { flex: none; height: 55%; } .panel { width: auto; height: 45%; border-left: none; border-top: 1px solid #dbe3ec; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <div id="map"></div>
+  <aside class="panel">
+    <div class="p-head">
+      <h1>站点坐标采集</h1>
+      <p>拖动图钉校准位置；选中行后点击地图可把该站点移动过去。改完导出 JSON，替换 <code>web/data/ncuh-campus.json</code> 并重启服务。</p>
+    </div>
+    <div class="tools">
+      <select id="baseSel">
+        <option value="tdt">底图：天地图（推荐）</option>
+        <option value="tdtsat">底图：天地图影像</option>
+        <option value="osm">底图：OSM 街道</option>
+        <option value="esri">底图：Esri 影像</option>
+      </select>
+      <button id="addBtn">＋ 新增站点</button>
+      <button class="primary2" id="exportBtn">导出 JSON</button>
+      <button id="copyBtn">复制 JSON</button>
+    </div>
+    <div class="hint">坐标系：天地图为 <b>CGCS2000</b>，OSM / Esri 为 <b>WGS84</b>，二者是厘米级差异可直接共用；若换成高德/腾讯底图需整块做 GCJ-02 偏移，不能混用。拖动后坐标保留 6 位小数。</div>
+    <div class="list" id="list"></div>
+    <div class="foot" id="foot">正在加载数据…</div>
+  </aside>
+</div>
+
+<script src="vendor/leaflet.js"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // 与主页面一致的底图（天地图为默认；tk 为浏览器端 key，白名单留空 = 无域名限制）
+  const TIANDITU_TK = 'YOUR_TIANDITU_TK';
+  const tdtUrl = layer =>
+    'https://t{s}.tianditu.gov.cn/' + layer + '_w/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0' +
+    '&LAYER=' + layer + '&STYLE=default&TILEMATRIXSET=w&FORMAT=tiles' +
+    '&TILECOL={x}&TILEROW={y}&TILEMATRIX={z}&tk=' + TIANDITU_TK;
+  const BASEMAPS = {
+    tdt: [
+      { url: tdtUrl('vec'), subdomains: '01234567' },
+      { url: tdtUrl('cva'), subdomains: '01234567' }
+    ],
+    tdtsat: [
+      { url: tdtUrl('img'), subdomains: '01234567' },
+      { url: tdtUrl('cia'), subdomains: '01234567' }
+    ],
+    osm: [{ url: 'https://tile.openstreetmap.de/{z}/{x}/{y}.png' }],
+    esri: [{ url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}' }]
+  };
+  const data = { name: '', center: { lat: 28.6572, lng: 115.7931 }, stations: [], routes: [] };
+  let map = null, base = [], activeBase = 'tdt';
+  let selectedId = null;
+  const markers = new Map();
+
+  function fmt(v) { return Number(v).toFixed(6); }
+
+  function setBase(key) {
+    const defs = BASEMAPS[key] || BASEMAPS.tdt;
+    base.forEach(l => map.removeLayer(l));
+    base = defs.map((d, i) => L.tileLayer(d.url, {
+      maxZoom: 19, maxNativeZoom: 18, subdomains: d.subdomains || 'abc',
+      attribution: i === 0 ? 'Tiles &copy; 天地图 / OSM / Esri ｜ 校园校车坐标采集' : ''
+    }).addTo(map));
+    activeBase = key;
+  }
+
+  function pinIcon(idx) {
+    return L.divIcon({
+      className: 'pin-div', iconSize: [24, 24], iconAnchor: [12, 12],
+      html: '<div class="pin" style="background:#2563eb"><span>' + idx + '</span></div>'
+    });
+  }
+
+  function renderList() {
+    const box = $('#list');
+    box.innerHTML = '';
+    data.stations.forEach((st, i) => {
+      const row = document.createElement('div');
+      row.className = 'st-row' + (st.id === selectedId ? ' sel' : '');
+      row.innerHTML =
+        '<div class="idx">' + (i + 1) + '</div>' +
+        '<input class="nm" value="' + esc(st.name) + '" />' +
+        '<div class="co"><div>lat ' + fmt(st.lat) + '</div><div>lng ' + fmt(st.lng) + '</div></div>' +
+        '<button class="pick">选中</button><button class="del" title="删除">删</button>';
+      row.querySelector('.pick').addEventListener('click', () => { selectedId = st.id; renderList(); });
+      row.querySelector('.del').addEventListener('click', () => {
+        removeStation(st.id);
+      });
+      row.querySelector('.nm').addEventListener('input', e => {
+        st.name = e.target.value;
+        const m = markers.get(st.id);
+        if (m) m.setTooltipContent(st.name);
+      });
+      box.appendChild(row);
+    });
+  }
+
+  function addMarker(st) {
+    const i = data.stations.indexOf(st);
+    const m = L.marker([st.lat, st.lng], { draggable: true, icon: pinIcon(i + 1) })
+      .addTo(map)
+      .bindTooltip(st.name, { permanent: true, direction: 'right', offset: [10, 0], className: 'st-tip' });
+    m.on('dragend', () => {
+      const ll = m.getLatLng();
+      st.lat = Number(ll.lat.toFixed(6));
+      st.lng = Number(ll.lng.toFixed(6));
+      syncRow(st);
+    });
+    markers.set(st.id, m);
+    return m;
+  }
+
+  function refreshPins() {
+    markers.forEach(m => map.removeLayer(m));
+    markers.clear();
+    data.stations.forEach(st => addMarker(st));
+    refreshNumbers();
+  }
+
+  function refreshNumbers() {
+    // 序号变了，重画图钉图标
+    data.stations.forEach((st, i) => {
+      const m = markers.get(st.id);
+      if (m) m.setIcon(pinIcon(i + 1));
+    });
+  }
+
+  function syncRow(st) {
+    renderList();
+  }
+
+  function addStation() {
+    const id = 'u' + Date.now().toString(36);
+    const c = map.getCenter();
+    data.stations.push({ id, name: '新站点' + (data.stations.length + 1), lat: Number(c.lat.toFixed(6)), lng: Number(c.lng.toFixed(6)) });
+    selectedId = id;
+    addMarker(data.stations[data.stations.length - 1]);
+    renderList();
+  }
+
+  function removeStation(id) {
+    const i = data.stations.findIndex(s => s.id === id);
+    if (i < 0) return;
+    if (!confirm('删除站点「' + data.stations[i].name + '」？routes 里引用它的位置会在导出时过滤。')) return;
+    data.stations.splice(i, 1);
+    const m = markers.get(id);
+    if (m) { map.removeLayer(m); markers.delete(id); }
+    if (selectedId === id) selectedId = null;
+    refreshPins();
+    renderList();
+  }
+
+  function exportData() {
+    const ids = new Set(data.stations.map(s => s.id));
+    const routes = (data.routes || []).map(r => ({ key: r.key, name: r.name, stops: (r.stops || []).filter(id => ids.has(id)) }));
+    const out = { name: data.name, center: data.center, stations: data.stations, routes };
+    const text = JSON.stringify(out, null, 2);
+    const blob = new Blob([text], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'ncuh-campus.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+    $('#foot').textContent = '已导出 ' + out.stations.length + ' 个站点 → ncuh-campus.json（替换 web/data/ 后重启服务）';
+  }
+
+  function copyData() {
+    const ids = new Set(data.stations.map(s => s.id));
+    const routes = (data.routes || []).map(r => ({ key: r.key, name: r.name, stops: (r.stops || []).filter(id => ids.has(id)) }));
+    const text = JSON.stringify({ name: data.name, center: data.center, stations: data.stations, routes }, null, 2);
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject(new Error('no clipboard')))
+      .then(() => { $('#foot').textContent = 'JSON 已复制到剪贴板'; })
+      .catch(() => { $('#foot').textContent = '复制失败：浏览器不允许剪贴板，请用「导出 JSON」'; });
+  }
+
+  async function boot() {
+    let snap = null;
+    try {
+      const r = await fetch('data/ncuh-campus.json', { cache: 'no-store' });
+      if (r.ok) snap = await r.json();
+    } catch (e) { /* 下面统一兜底 */ }
+    if (!snap || !Array.isArray(snap.stations) || !snap.stations.length) {
+      $('#foot').textContent = '无法加载 data/ncuh-campus.json：请确认通过 run.bat 启动服务后从 http://127.0.0.1:8765/coord-picker.html 打开本页。';
+      return;
+    }
+    data.name = snap.name || '南昌大学前湖校区';
+    data.center = snap.center || data.center;
+    data.routes = snap.routes || [];
+    data.stations = snap.stations.map(s => ({ id: s.id, name: s.name, lat: Number(s.lat), lng: Number(s.lng) }));
+
+    map = L.map('map', { zoomControl: true }).setView([data.center.lat, data.center.lng], 17);
+    setBase('tdt');
+    data.stations.forEach(st => addMarker(st));
+    if (data.stations.length) selectedId = data.stations[0].id;
+    renderList();
+    map.on('click', e => {
+      if (!selectedId) { $('#foot').textContent = '先在右侧列表点「选中」一个站点，再点地图移动它。'; return; }
+      const st = data.stations.find(s => s.id === selectedId);
+      if (!st) return;
+      st.lat = Number(e.latlng.lat.toFixed(6));
+      st.lng = Number(e.latlng.lng.toFixed(6));
+      const m = markers.get(st.id);
+      if (m) m.setLatLng([st.lat, st.lng]);
+      renderList();
+    });
+    $('#foot').textContent = '已加载 ' + data.stations.length + ' 个站点 · ' + data.name + ' · 拖动图钉或「选中 + 点图」校准';
+    $('#baseSel').addEventListener('change', e => setBase(e.target.value));
+    $('#addBtn').addEventListener('click', addStation);
+    $('#exportBtn').addEventListener('click', exportData);
+    $('#copyBtn').addEventListener('click', copyData);
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
