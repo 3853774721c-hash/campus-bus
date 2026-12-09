@@ -1,0 +1,8 @@
+name = "campus-bus-tdt"
+main = "worker.js"
+compatibility_date = "2024-12-01"
+workers_dev = true
+
+# 注意：不要把 TDT_TK 写进本文件或提交到仓库！
+# 用 `npx wrangler secret put TDT_TK` 设置（存 Cloudflare 加密变量），
+# 或在 Cloudflare 控制台 Workers → Settings → Variables and Secrets 里加 Secret。
