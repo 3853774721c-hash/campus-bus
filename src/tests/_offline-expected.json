@@ -1,0 +1,512 @@
+{
+  "when": "2026-12-08T07:20:48.054Z",
+  "service": "http://127.0.0.1:8803",
+  "engine": "c++",
+  "campus": "南昌大学前湖校区",
+  "center": {
+    "lat": 28.65911,
+    "lng": 115.79677
+  },
+  "stationCount": 25,
+  "note": "由 tools/make-offline-expected.cjs 自动生成；场景坐标 = 站点坐标 + 东/北偏移（米），与 tests/verify-offline.cjs 一致。",
+  "s1": {
+    "label": "场景一：图书馆西南 40m → 医学院白帆广场（路网口径，顺路优先）",
+    "pickup": {
+      "name": "图书馆",
+      "offset": [
+        -20,
+        -35
+      ],
+      "lat": 28.659067591088753,
+      "lng": 115.79465325406609
+    },
+    "dest": {
+      "name": "医学院白帆广场",
+      "lat": 28.648167,
+      "lng": 115.788471
+    },
+    "params": {},
+    "ok": true,
+    "message": "",
+    "candidates": [
+      {
+        "busId": "A-01",
+        "allowed": true,
+        "score": 571.077540921
+      },
+      {
+        "busId": "B-02",
+        "allowed": false,
+        "score": 1257.39931407
+      },
+      {
+        "busId": "B-01",
+        "allowed": false,
+        "score": 1321.46017216
+      },
+      {
+        "busId": "C-02",
+        "allowed": false,
+        "score": 1717.12766058
+      },
+      {
+        "busId": "C-01",
+        "allowed": false,
+        "score": 1751.58496628
+      },
+      {
+        "busId": "B-03",
+        "allowed": false,
+        "score": 1799.18928998
+      },
+      {
+        "busId": "C-03",
+        "allowed": false,
+        "score": 1878.02919796
+      },
+      {
+        "busId": "A-04",
+        "allowed": false,
+        "score": 4584.99983141
+      },
+      {
+        "busId": "A-03",
+        "allowed": false,
+        "score": 5682.27619728
+      },
+      {
+        "busId": "A-02",
+        "allowed": false,
+        "score": 6469.7047687
+      }
+    ],
+    "best": {
+      "busId": "A-01",
+      "allowed": true,
+      "isOnRoute": true,
+      "pickUpDistance": 384.294156346,
+      "detour": 568.379485885,
+      "score": 571.077540921,
+      "rideDistance": 1860.26525784,
+      "dirAngle": 123.180089704,
+      "ridePath": [
+        {
+          "lat": 28.659382,
+          "lng": 115.794858
+        },
+        {
+          "lat": 28.660547,
+          "lng": 115.79258
+        },
+        {
+          "lat": 28.66012,
+          "lng": 115.790737
+        },
+        {
+          "lat": 28.65743,
+          "lng": 115.791934
+        },
+        {
+          "lat": 28.654868,
+          "lng": 115.791736
+        },
+        {
+          "lat": 28.648167,
+          "lng": 115.788471
+        }
+      ],
+      "reasons": [
+        "顺路：剩余路线将经过目的地附近的「医学院白帆广场」站（距目的地 0 米）"
+      ]
+    },
+    "order": "A-01,B-02,B-01,C-02,C-01,B-03,C-03,A-04,A-03,A-02"
+  },
+  "s2": {
+    "label": "场景二：体育场西南 → 一食堂（满员车辆 B-03 近但不可接）",
+    "pickup": {
+      "name": "体育场",
+      "offset": [
+        -25,
+        -25
+      ],
+      "lat": 28.664631422206252,
+      "lng": 115.8058750675826
+    },
+    "dest": {
+      "name": "一食堂",
+      "lat": 28.667644,
+      "lng": 115.799202
+    },
+    "params": {},
+    "ok": true,
+    "message": "",
+    "candidates": [
+      {
+        "busId": "C-01",
+        "allowed": true,
+        "score": 625.356928885
+      },
+      {
+        "busId": "B-03",
+        "allowed": false,
+        "score": 15.56776252
+      },
+      {
+        "busId": "B-02",
+        "allowed": false,
+        "score": 1258.52641489
+      },
+      {
+        "busId": "C-03",
+        "allowed": false,
+        "score": 1332.44129841
+      },
+      {
+        "busId": "A-01",
+        "allowed": false,
+        "score": 1929.3291847
+      },
+      {
+        "busId": "C-02",
+        "allowed": false,
+        "score": 2102.85890589
+      },
+      {
+        "busId": "A-02",
+        "allowed": false,
+        "score": 2373.47114477
+      },
+      {
+        "busId": "A-03",
+        "allowed": false,
+        "score": 3152.04812342
+      },
+      {
+        "busId": "B-01",
+        "allowed": false,
+        "score": 3223.38355883
+      },
+      {
+        "busId": "A-04",
+        "allowed": false,
+        "score": 3392.29787247
+      }
+    ],
+    "best": {
+      "busId": "C-01",
+      "allowed": true,
+      "isOnRoute": true,
+      "pickUpDistance": 427.892948054,
+      "detour": 583.586976057,
+      "score": 625.356928885,
+      "rideDistance": 743.724952926,
+      "dirAngle": 9.82283866107,
+      "ridePath": [
+        {
+          "lat": 28.664856,
+          "lng": 115.806131
+        },
+        {
+          "lat": 28.667644,
+          "lng": 115.799202
+        }
+      ],
+      "reasons": [
+        "顺路：校车行驶方向与「上车点→目的地」方向夹角仅 10°（≤ 60°）"
+      ]
+    },
+    "order": "C-01,B-03,B-02,C-03,A-01,C-02,A-02,A-03,B-01,A-04"
+  },
+  "s3": {
+    "label": "场景三：外经楼西南 → 正门（一号门）（不顺路但接驾很近）",
+    "pickup": {
+      "name": "外经楼",
+      "offset": [
+        -25,
+        -25
+      ],
+      "lat": 28.66537042220625,
+      "lng": 115.80069206758262
+    },
+    "dest": {
+      "name": "正门（一号门）",
+      "lat": 28.656397,
+      "lng": 115.796843
+    },
+    "params": {},
+    "ok": true,
+    "message": "",
+    "candidates": [
+      {
+        "busId": "C-02",
+        "allowed": true,
+        "score": 473.260752147
+      },
+      {
+        "busId": "C-01",
+        "allowed": true,
+        "score": 532.006045246
+      },
+      {
+        "busId": "C-03",
+        "allowed": true,
+        "score": 625.333683262
+      },
+      {
+        "busId": "B-01",
+        "allowed": true,
+        "score": 470.952576572
+      },
+      {
+        "busId": "A-02",
+        "allowed": false,
+        "score": 2198.10193736
+      },
+      {
+        "busId": "A-03",
+        "allowed": false,
+        "score": 2491.40284487
+      },
+      {
+        "busId": "B-03",
+        "allowed": false,
+        "score": 2521.8775136
+      },
+      {
+        "busId": "B-02",
+        "allowed": false,
+        "score": 3380.28190347
+      },
+      {
+        "busId": "A-01",
+        "allowed": false,
+        "score": 3406.43404181
+      },
+      {
+        "busId": "A-04",
+        "allowed": false,
+        "score": 4467.30273398
+      }
+    ],
+    "best": {
+      "busId": "C-02",
+      "allowed": true,
+      "isOnRoute": true,
+      "pickUpDistance": 598.668203151,
+      "detour": 154.99773295,
+      "score": 473.260752147,
+      "rideDistance": 1098.39987661,
+      "dirAngle": 10.1539518442,
+      "ridePath": [
+        {
+          "lat": 28.665595,
+          "lng": 115.800948
+        },
+        {
+          "lat": 28.656397,
+          "lng": 115.796843
+        }
+      ],
+      "reasons": [
+        "顺路：校车行驶方向与「上车点→目的地」方向夹角仅 10°（≤ 60°）"
+      ]
+    },
+    "order": "C-02,C-01,C-03,B-01,A-02,A-03,B-03,B-02,A-01,A-04"
+  },
+  "s3t": {
+    "label": "场景三调参：顺路夹角阈值 60° → 70°（B-01 变顺路）",
+    "pickup": {
+      "name": "外经楼",
+      "offset": [
+        -25,
+        -25
+      ],
+      "lat": 28.66537042220625,
+      "lng": 115.80069206758262
+    },
+    "dest": {
+      "name": "正门（一号门）",
+      "lat": 28.656397,
+      "lng": 115.796843
+    },
+    "params": {
+      "angleThreshold": 70
+    },
+    "ok": true,
+    "message": "",
+    "candidates": [
+      {
+        "busId": "B-01",
+        "allowed": true,
+        "score": -79.0474234281
+      },
+      {
+        "busId": "C-02",
+        "allowed": true,
+        "score": 473.260752147
+      },
+      {
+        "busId": "C-01",
+        "allowed": true,
+        "score": 532.006045246
+      },
+      {
+        "busId": "C-03",
+        "allowed": true,
+        "score": 625.333683262
+      },
+      {
+        "busId": "A-02",
+        "allowed": false,
+        "score": 2198.10193736
+      },
+      {
+        "busId": "A-03",
+        "allowed": false,
+        "score": 2491.40284487
+      },
+      {
+        "busId": "B-03",
+        "allowed": false,
+        "score": 2521.8775136
+      },
+      {
+        "busId": "B-02",
+        "allowed": false,
+        "score": 3380.28190347
+      },
+      {
+        "busId": "A-01",
+        "allowed": false,
+        "score": 3406.43404181
+      },
+      {
+        "busId": "A-04",
+        "allowed": false,
+        "score": 4467.30273398
+      }
+    ],
+    "best": {
+      "busId": "B-01",
+      "allowed": true,
+      "isOnRoute": true,
+      "pickUpDistance": 135.059690913,
+      "detour": 65.5517252073,
+      "score": -79.0474234281,
+      "rideDistance": 1098.39987661,
+      "dirAngle": 62.0018474739,
+      "ridePath": [
+        {
+          "lat": 28.665595,
+          "lng": 115.800948
+        },
+        {
+          "lat": 28.656397,
+          "lng": 115.796843
+        }
+      ],
+      "reasons": [
+        "顺路：校车行驶方向与「上车点→目的地」方向夹角仅 62°（≤ 70°）"
+      ]
+    },
+    "order": "B-01,C-02,C-01,C-03,A-02,A-03,B-03,B-02,A-01,A-04"
+  },
+  "s1line": {
+    "label": "场景一对照：直线口径（distanceMode=0，旧版算法）",
+    "pickup": {
+      "name": "图书馆",
+      "offset": [
+        -20,
+        -35
+      ],
+      "lat": 28.659067591088753,
+      "lng": 115.79465325406609
+    },
+    "dest": {
+      "name": "医学院白帆广场",
+      "lat": 28.648167,
+      "lng": 115.788471
+    },
+    "params": {
+      "distanceMode": 0
+    },
+    "ok": true,
+    "message": "",
+    "candidates": [
+      {
+        "busId": "A-01",
+        "allowed": true,
+        "score": 557.722275643
+      },
+      {
+        "busId": "B-02",
+        "allowed": false,
+        "score": 884.47634046
+      },
+      {
+        "busId": "B-01",
+        "allowed": false,
+        "score": 948.537198559
+      },
+      {
+        "busId": "C-02",
+        "allowed": false,
+        "score": 1344.20468698
+      },
+      {
+        "busId": "C-01",
+        "allowed": false,
+        "score": 1378.66199267
+      },
+      {
+        "busId": "B-03",
+        "allowed": false,
+        "score": 1426.26631637
+      },
+      {
+        "busId": "C-03",
+        "allowed": false,
+        "score": 1505.10622435
+      },
+      {
+        "busId": "A-04",
+        "allowed": false,
+        "score": 4212.07668482
+      },
+      {
+        "busId": "A-03",
+        "allowed": false,
+        "score": 5309.35298476
+      },
+      {
+        "busId": "A-02",
+        "allowed": false,
+        "score": 6208.78141079
+      }
+    ],
+    "best": {
+      "busId": "A-01",
+      "allowed": true,
+      "isOnRoute": true,
+      "pickUpDistance": 384.294156346,
+      "detour": 551.685404288,
+      "score": 557.722275643,
+      "rideDistance": 1394.11154084,
+      "dirAngle": 123.180089704,
+      "ridePath": [
+        {
+          "lat": 28.659382,
+          "lng": 115.794858
+        },
+        {
+          "lat": 28.648167,
+          "lng": 115.788471
+        }
+      ],
+      "reasons": [
+        "顺路：剩余路线将经过目的地附近的「医学院白帆广场」站（距目的地 0 米）"
+      ]
+    },
+    "order": "A-01,B-02,B-01,C-02,C-01,B-03,C-03,A-04,A-03,A-02"
+  }
+}

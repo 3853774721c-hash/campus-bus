@@ -1,0 +1,1311 @@
+{
+  "structure": {
+    "buses": 10,
+    "stations": 14,
+    "busMarkers": 10,
+    "zoomButtons": [
+      "+",
+      "−"
+    ],
+    "callBtn": true,
+    "resetBtn": true,
+    "pauseBtn": true,
+    "devToggle": true,
+    "destOptions": 14,
+    "stationRows": 14,
+    "roadNodes": 14,
+    "roadEdges": 20,
+    "roadLines": 40,
+    "distMode": 1,
+    "dmActive": "1"
+  },
+  "scenario1": {
+    "ok": true,
+    "msg": "已为你在步行范围内的站点匹配到 3 辆可接送的校车，最佳为 B-01",
+    "info": "1 个：图书馆(85m)",
+    "best": {
+      "name": "B-01",
+      "id": "B-01",
+      "pickup": 56,
+      "detour": 111,
+      "walk": 85,
+      "angle": 111,
+      "score": -107,
+      "onRoute": true,
+      "allowed": true,
+      "status": "载客",
+      "ridePts": 4,
+      "rideDist": 973
+    },
+    "allowed": [
+      {
+        "name": "B-01",
+        "id": "B-01",
+        "pickup": 56,
+        "detour": 111,
+        "walk": 85,
+        "angle": 111,
+        "score": -107,
+        "onRoute": true,
+        "allowed": true,
+        "status": "载客",
+        "ridePts": 4,
+        "rideDist": 973
+      },
+      {
+        "name": "A-01",
+        "id": "A-01",
+        "pickup": 548,
+        "detour": 226,
+        "walk": 85,
+        "angle": 31,
+        "score": 479,
+        "onRoute": true,
+        "allowed": true,
+        "status": "载客",
+        "ridePts": 4,
+        "rideDist": 973
+      },
+      {
+        "name": "C-02",
+        "id": "C-02",
+        "pickup": 627,
+        "detour": 1253,
+        "walk": 85,
+        "angle": 158,
+        "score": 1395,
+        "onRoute": true,
+        "allowed": true,
+        "status": "载客",
+        "ridePts": 4,
+        "rideDist": 973
+      }
+    ],
+    "rejected": [
+      {
+        "name": "C-01",
+        "id": "C-01",
+        "pickup": 1377,
+        "detour": 1946,
+        "walk": 85,
+        "angle": 58,
+        "score": 2679,
+        "onRoute": true,
+        "allowed": false,
+        "status": "载客",
+        "ridePts": 4,
+        "rideDist": 973
+      },
+      {
+        "name": "B-03",
+        "id": "B-03",
+        "pickup": 1556,
+        "detour": 2201,
+        "walk": 85,
+        "angle": 53,
+        "score": 3122,
+        "onRoute": true,
+        "allowed": false,
+        "status": "满员",
+        "ridePts": 4,
+        "rideDist": 973
+      },
+      {
+        "name": "B-02",
+        "id": "B-02",
+        "pickup": 2256,
+        "detour": 2201,
+        "walk": 85,
+        "angle": 33,
+        "score": 3750,
+        "onRoute": true,
+        "allowed": false,
+        "status": "载客",
+        "ridePts": 4,
+        "rideDist": 973
+      },
+      {
+        "name": "C-03",
+        "id": "C-03",
+        "pickup": 2371,
+        "detour": 2248,
+        "walk": 85,
+        "angle": 83,
+        "score": 4445,
+        "onRoute": false,
+        "allowed": false,
+        "status": "空闲",
+        "ridePts": 4,
+        "rideDist": 973
+      },
+      {
+        "name": "A-04",
+        "id": "A-04",
+        "pickup": 2642,
+        "detour": 3184,
+        "walk": 85,
+        "angle": 58,
+        "score": 4994,
+        "onRoute": true,
+        "allowed": false,
+        "status": "满员",
+        "ridePts": 4,
+        "rideDist": 973
+      },
+      {
+        "name": "A-03",
+        "id": "A-03",
+        "pickup": 3542,
+        "detour": 3385,
+        "walk": 85,
+        "angle": 24,
+        "score": 6008,
+        "onRoute": true,
+        "allowed": false,
+        "status": "载客",
+        "ridePts": 4,
+        "rideDist": 973
+      },
+      {
+        "name": "A-02",
+        "id": "A-02",
+        "pickup": 4342,
+        "detour": 4190,
+        "walk": 85,
+        "angle": 83,
+        "score": 7989,
+        "onRoute": false,
+        "allowed": false,
+        "status": "载客",
+        "ridePts": 4,
+        "rideDist": 973
+      }
+    ],
+    "selected": "B-01",
+    "angleThreshold": 60,
+    "resultText": "🚌 推荐 B-01 · 顺路，接驾距离 56 米，预计绕行 111 米\n上车点：图书馆（步行 85 米），车辆约 0.2 分后到站\n1\nB-01\n顺路推荐\n评分 -107\n接驾 56 米\n绕行 111 米\n步行 85 米\n到站 0.2 分\n全程 4.9 分\n方向夹角 111°\n图书馆 · 载客 4/14\n· 顺路：剩余路线将经过目的地附近的「南门」站（距目的地 0 米）\n2\nA-01\n顺路推荐\n评分 479\n接驾 548 米\n绕行 226 米\n步行 85 米\n到站 2.0 分\n全程 6.7 分\n方向夹角 31°\n图书馆 · 载客 3/10\n· 顺路：剩余路线将经过目的地附近的「南门」站（距目的地 0 米）\n3\nC-02\n顺路推荐\n评分 1395\n接驾 627 米\n绕行 1253 米\n步行 85 米\n到站 2.3 分\n全程 7.0 分\n方向夹角 158°\n图书馆 · 载客 6/12\n· 顺路：剩余路线将经过目的地附近的「南门」站（距目的地 0 米）\n其余车辆（不满足硬约束，不可接）\nC-01\n不可接\n评分 2679\n接驾 1377 米\n绕行 1946 米\n步行 85 米\n到站 5.1 分\n全程 9.8 分\n方向夹角 58°\n图书馆 · 载客 2/8\n· 接驾距离 1377 米，超过上限 800 米\n· 车辆已驶过该站，需绕行整圈才能返回\nB-03\n不可接\n评分 3122\n接驾 1556 米\n绕行 2201 米\n步行 85 米\n到站 5.8 分\n全程 10.5 分\n方向夹角 53°\n图书馆 · 满员 14/14\n· 已满员（14/14），不可接\n· 车辆已驶过该站，需绕行整圈才能返回\nB-02\n不可接\n评分 3750\n接驾 2256 米\n绕行 2201 米\n步行 85 米\n到站 8.4 分\n全程 13.0 分\n方向夹角 33°\n图书馆 · 载客 1/10\n· 接驾距离 2256 米，超过上限 800 米\n· 车辆已驶过该站，需绕行整圈才能返回\n还有 4 辆车评分更低，已省略"
+  },
+  "scenario2": {
+    "ok": true,
+    "msg": "已为你在步行范围内的站点匹配到 1 辆可接送的校车，最佳为 B-02",
+    "info": "1 个：食堂广场(60m)",
+    "best": {
+      "name": "B-02",
+      "id": "B-02",
+      "pickup": 744,
+      "detour": 1226,
+      "walk": 60,
+      "angle": 144,
+      "score": 1450,
+      "onRoute": true,
+      "allowed": true,
+      "status": "载客",
+      "ridePts": 4,
+      "rideDist": 933
+    },
+    "allowed": [
+      {
+        "name": "B-02",
+        "id": "B-02",
+        "pickup": 744,
+        "detour": 1226,
+        "walk": 60,
+        "angle": 144,
+        "score": 1450,
+        "onRoute": true,
+        "allowed": true,
+        "status": "载客",
+        "ridePts": 4,
+        "rideDist": 933
+      }
+    ],
+    "rejected": [
+      {
+        "name": "B-03",
+        "id": "B-03",
+        "pickup": 44,
+        "detour": 0,
+        "walk": 60,
+        "angle": 119,
+        "score": -158,
+        "onRoute": true,
+        "allowed": false,
+        "status": "满员",
+        "ridePts": 4,
+        "rideDist": 933
+      },
+      {
+        "name": "A-04",
+        "id": "A-04",
+        "pickup": 715,
+        "detour": 400,
+        "walk": 60,
+        "angle": 68,
+        "score": 833,
+        "onRoute": true,
+        "allowed": false,
+        "status": "满员",
+        "ridePts": 4,
+        "rideDist": 933
+      },
+      {
+        "name": "C-01",
+        "id": "C-01",
+        "pickup": 688,
+        "detour": 345,
+        "walk": 60,
+        "angle": 65,
+        "score": 1252,
+        "onRoute": false,
+        "allowed": false,
+        "status": "载客",
+        "ridePts": 4,
+        "rideDist": 933
+      },
+      {
+        "name": "A-03",
+        "id": "A-03",
+        "pickup": 1615,
+        "detour": 1525,
+        "walk": 60,
+        "angle": 131,
+        "score": 2587,
+        "onRoute": true,
+        "allowed": false,
+        "status": "载客",
+        "ridePts": 4,
+        "rideDist": 933
+      },
+      {
+        "name": "B-01",
+        "id": "B-01",
+        "pickup": 1494,
+        "detour": 2127,
+        "walk": 60,
+        "angle": 76,
+        "score": 3486,
+        "onRoute": false,
+        "allowed": false,
+        "status": "载客",
+        "ridePts": 4,
+        "rideDist": 933
+      },
+      {
+        "name": "C-03",
+        "id": "C-03",
+        "pickup": 1683,
+        "detour": 2248,
+        "walk": 60,
+        "angle": 91,
+        "score": 3749,
+        "onRoute": false,
+        "allowed": false,
+        "status": "空闲",
+        "ridePts": 4,
+        "rideDist": 933
+      },
+      {
+        "name": "C-02",
+        "id": "C-02",
+        "pickup": 2433,
+        "detour": 2495,
+        "walk": 60,
+        "angle": 14,
+        "score": 4186,
+        "onRoute": true,
+        "allowed": false,
+        "status": "载客",
+        "ridePts": 4,
+        "rideDist": 933
+      },
+      {
+        "name": "A-02",
+        "id": "A-02",
+        "pickup": 2415,
+        "detour": 2952,
+        "walk": 60,
+        "angle": 91,
+        "score": 4515,
+        "onRoute": true,
+        "allowed": false,
+        "status": "载客",
+        "ridePts": 4,
+        "rideDist": 933
+      },
+      {
+        "name": "A-01",
+        "id": "A-01",
+        "pickup": 3115,
+        "detour": 3744,
+        "walk": 60,
+        "angle": 98,
+        "score": 6402,
+        "onRoute": false,
+        "allowed": false,
+        "status": "载客",
+        "ridePts": 4,
+        "rideDist": 933
+      }
+    ],
+    "selected": "B-02",
+    "angleThreshold": 60,
+    "resultText": "🚌 推荐 B-02 · 顺路，接驾距离 744 米，预计绕行 1226 米\n上车点：食堂广场（步行 60 米），车辆约 2.8 分后到站\n1\nB-02\n顺路推荐\n评分 1450\n接驾 744 米\n绕行 1226 米\n步行 60 米\n到站 2.8 分\n全程 7.0 分\n方向夹角 144°\n食堂广场 · 载客 1/10\n· 顺路：剩余路线将经过目的地附近的「实验楼」站（距目的地 0 米）\n其余车辆（不满足硬约束，不可接）\nB-03\n不可接\n距离最近\n评分 -158\n接驾 44 米\n绕行 0 米\n步行 60 米\n到站 0.2 分\n全程 4.4 分\n方向夹角 119°\n食堂广场 · 满员 14/14\n· 已满员（14/14），不可接\nA-04\n不可接\n评分 833\n接驾 715 米\n绕行 400 米\n步行 60 米\n到站 2.6 分\n全程 6.9 分\n方向夹角 68°\n食堂广场 · 满员 10/10\n· 已满员（10/10），不可接\nC-01\n不可接\n评分 1252\n接驾 688 米\n绕行 345 米\n步行 60 米\n到站 2.5 分\n全程 6.8 分\n方向夹角 65°\n食堂广场 · 载客 2/8\n· 不顺路，且接驾距离 688 米超过近距阈值 300 米\n还有 6 辆车评分更低，已省略"
+  },
+  "scenario3": {
+    "ok": true,
+    "msg": "已为你在步行范围内的站点匹配到 3 辆可接送的校车，最佳为 A-01",
+    "info": "1 个：图书馆(28m)",
+    "best": {
+      "name": "A-01",
+      "id": "A-01",
+      "pickup": 548,
+      "detour": 86,
+      "walk": 28,
+      "angle": 80,
+      "score": 350,
+      "onRoute": true,
+      "allowed": true,
+      "status": "载客",
+      "ridePts": 4,
+      "rideDist": 868
+    },
+    "allowed": [
+      {
+        "name": "A-01",
+        "id": "A-01",
+        "pickup": 548,
+        "detour": 86,
+        "walk": 28,
+        "angle": 80,
+        "score": 350,
+        "onRoute": true,
+        "allowed": true,
+        "status": "载客",
+        "ridePts": 4,
+        "rideDist": 868
+      },
+      {
+        "name": "C-02",
+        "id": "C-02",
+        "pickup": 627,
+        "detour": 584,
+        "walk": 28,
+        "angle": 127,
+        "score": 842,
+        "onRoute": true,
+        "allowed": true,
+        "status": "载客",
+        "ridePts": 4,
+        "rideDist": 868
+      },
+      {
+        "name": "B-01",
+        "id": "B-01",
+        "pickup": 56,
+        "detour": 0,
+        "walk": 28,
+        "angle": 62,
+        "score": 337,
+        "onRoute": false,
+        "allowed": true,
+        "status": "载客",
+        "ridePts": 4,
+        "rideDist": 868
+      }
+    ],
+    "rejected": [
+      {
+        "name": "C-01",
+        "id": "C-01",
+        "pickup": 1377,
+        "detour": 1995,
+        "walk": 28,
+        "angle": 106,
+        "score": 2701,
+        "onRoute": true,
+        "allowed": false,
+        "status": "载客",
+        "ridePts": 4,
+        "rideDist": 868
+      },
+      {
+        "name": "B-03",
+        "id": "B-03",
+        "pickup": 1556,
+        "detour": 1618,
+        "walk": 28,
+        "angle": 102,
+        "score": 3189,
+        "onRoute": false,
+        "allowed": false,
+        "status": "满员",
+        "ridePts": 4,
+        "rideDist": 868
+      },
+      {
+        "name": "B-02",
+        "id": "B-02",
+        "pickup": 2256,
+        "detour": 2548,
+        "walk": 28,
+        "angle": 16,
+        "score": 4011,
+        "onRoute": true,
+        "allowed": false,
+        "status": "载客",
+        "ridePts": 4,
+        "rideDist": 868
+      },
+      {
+        "name": "C-03",
+        "id": "C-03",
+        "pickup": 2371,
+        "detour": 2495,
+        "walk": 28,
+        "angle": 48,
+        "score": 4076,
+        "onRoute": true,
+        "allowed": false,
+        "status": "空闲",
+        "ridePts": 4,
+        "rideDist": 868
+      },
+      {
+        "name": "A-04",
+        "id": "A-04",
+        "pickup": 2642,
+        "detour": 3287,
+        "walk": 28,
+        "angle": 106,
+        "score": 5060,
+        "onRoute": true,
+        "allowed": false,
+        "status": "满员",
+        "ridePts": 4,
+        "rideDist": 868
+      },
+      {
+        "name": "A-03",
+        "id": "A-03",
+        "pickup": 3542,
+        "detour": 3732,
+        "walk": 28,
+        "angle": 73,
+        "score": 6819,
+        "onRoute": false,
+        "allowed": false,
+        "status": "载客",
+        "ridePts": 4,
+        "rideDist": 868
+      },
+      {
+        "name": "A-02",
+        "id": "A-02",
+        "pickup": 4342,
+        "detour": 4494,
+        "walk": 28,
+        "angle": 48,
+        "score": 7665,
+        "onRoute": true,
+        "allowed": false,
+        "status": "载客",
+        "ridePts": 4,
+        "rideDist": 868
+      }
+    ],
+    "selected": "A-01",
+    "angleThreshold": 60,
+    "resultText": "🚌 推荐 A-01 · 顺路，接驾距离 548 米，预计绕行 86 米\n上车点：图书馆（步行 28 米），车辆约 2.0 分后到站\n1\nA-01\n顺路推荐\n评分 350\n接驾 548 米\n绕行 86 米\n步行 28 米\n到站 2.0 分\n全程 5.6 分\n方向夹角 80°\n图书馆 · 载客 3/10\n· 顺路：剩余路线将经过目的地附近的「学生公寓A区」站（距目的地 0 米）\n2\nC-02\n顺路推荐\n评分 842\n接驾 627 米\n绕行 584 米\n步行 28 米\n到站 2.3 分\n全程 5.9 分\n方向夹角 127°\n图书馆 · 载客 6/12\n· 顺路：剩余路线将经过目的地附近的「学生公寓A区」站（距目的地 0 米）\n3\nB-01\n不顺路·近距可接\n评分 337\n接驾 56 米\n绕行 0 米\n步行 28 米\n到站 0.2 分\n全程 3.8 分\n方向夹角 62°\n图书馆 · 载客 4/14\n· 不顺路但距离较近，可接（接驾 56 米 ≤ 300 米，绕行 0 米 ≤ 500 米），优先级降低\n其余车辆（不满足硬约束，不可接）\nC-01\n不可接\n评分 2701\n接驾 1377 米\n绕行 1995 米\n步行 28 米\n到站 5.1 分\n全程 8.7 分\n方向夹角 106°\n图书馆 · 载客 2/8\n· 接驾距离 1377 米，超过上限 800 米\n· 车辆已驶过该站，需绕行整圈才能返回\nB-03\n不可接\n评分 3189\n接驾 1556 米\n绕行 1618 米\n步行 28 米\n到站 5.8 分\n全程 9.3 分\n方向夹角 102°\n图书馆 · 满员 14/14\n· 已满员（14/14），不可接\n· 车辆已驶过该站，需绕行整圈才能返回\nB-02\n不可接\n评分 4011\n接驾 2256 米\n绕行 2548 米\n步行 28 米\n到站 8.4 分\n全程 11.9 分\n方向夹角 16°\n图书馆 · 载客 1/10\n· 接驾距离 2256 米，超过上限 800 米\n· 车辆已驶过该站，需绕行整圈才能返回\n还有 4 辆车评分更低，已省略"
+  },
+  "scenario3Threshold70": {
+    "ok": true,
+    "msg": "已为你在步行范围内的站点匹配到 3 辆可接送的校车，最佳为 A-01",
+    "info": "1 个：图书馆(28m)",
+    "best": {
+      "name": "B-01",
+      "id": "B-01",
+      "pickup": 56,
+      "detour": 0,
+      "walk": 28,
+      "angle": 62,
+      "score": -213,
+      "onRoute": true,
+      "allowed": true,
+      "status": "载客",
+      "ridePts": 4,
+      "rideDist": 868
+    },
+    "allowed": [
+      {
+        "name": "B-01",
+        "id": "B-01",
+        "pickup": 56,
+        "detour": 0,
+        "walk": 28,
+        "angle": 62,
+        "score": -213,
+        "onRoute": true,
+        "allowed": true,
+        "status": "载客",
+        "ridePts": 4,
+        "rideDist": 868
+      },
+      {
+        "name": "A-01",
+        "id": "A-01",
+        "pickup": 548,
+        "detour": 86,
+        "walk": 28,
+        "angle": 80,
+        "score": 350,
+        "onRoute": true,
+        "allowed": true,
+        "status": "载客",
+        "ridePts": 4,
+        "rideDist": 868
+      },
+      {
+        "name": "C-02",
+        "id": "C-02",
+        "pickup": 627,
+        "detour": 584,
+        "walk": 28,
+        "angle": 127,
+        "score": 842,
+        "onRoute": true,
+        "allowed": true,
+        "status": "载客",
+        "ridePts": 4,
+        "rideDist": 868
+      }
+    ],
+    "rejected": [
+      {
+        "name": "C-01",
+        "id": "C-01",
+        "pickup": 1377,
+        "detour": 1995,
+        "walk": 28,
+        "angle": 106,
+        "score": 2701,
+        "onRoute": true,
+        "allowed": false,
+        "status": "载客",
+        "ridePts": 4,
+        "rideDist": 868
+      },
+      {
+        "name": "B-03",
+        "id": "B-03",
+        "pickup": 1556,
+        "detour": 1618,
+        "walk": 28,
+        "angle": 102,
+        "score": 3189,
+        "onRoute": false,
+        "allowed": false,
+        "status": "满员",
+        "ridePts": 4,
+        "rideDist": 868
+      },
+      {
+        "name": "B-02",
+        "id": "B-02",
+        "pickup": 2256,
+        "detour": 2548,
+        "walk": 28,
+        "angle": 16,
+        "score": 4011,
+        "onRoute": true,
+        "allowed": false,
+        "status": "载客",
+        "ridePts": 4,
+        "rideDist": 868
+      },
+      {
+        "name": "C-03",
+        "id": "C-03",
+        "pickup": 2371,
+        "detour": 2495,
+        "walk": 28,
+        "angle": 48,
+        "score": 4076,
+        "onRoute": true,
+        "allowed": false,
+        "status": "空闲",
+        "ridePts": 4,
+        "rideDist": 868
+      },
+      {
+        "name": "A-04",
+        "id": "A-04",
+        "pickup": 2642,
+        "detour": 3287,
+        "walk": 28,
+        "angle": 106,
+        "score": 5060,
+        "onRoute": true,
+        "allowed": false,
+        "status": "满员",
+        "ridePts": 4,
+        "rideDist": 868
+      },
+      {
+        "name": "A-03",
+        "id": "A-03",
+        "pickup": 3542,
+        "detour": 3732,
+        "walk": 28,
+        "angle": 73,
+        "score": 6819,
+        "onRoute": false,
+        "allowed": false,
+        "status": "载客",
+        "ridePts": 4,
+        "rideDist": 868
+      },
+      {
+        "name": "A-02",
+        "id": "A-02",
+        "pickup": 4342,
+        "detour": 4494,
+        "walk": 28,
+        "angle": 48,
+        "score": 7665,
+        "onRoute": true,
+        "allowed": false,
+        "status": "载客",
+        "ridePts": 4,
+        "rideDist": 868
+      }
+    ],
+    "selected": "B-01",
+    "angleThreshold": 70,
+    "resultText": "🚌 推荐 B-01 · 顺路，接驾距离 56 米，预计绕行 0 米\n上车点：图书馆（步行 28 米），车辆约 0.2 分后到站\n1\nB-01\n顺路推荐\n评分 -213\n接驾 56 米\n绕行 0 米\n步行 28 米\n到站 0.2 分\n全程 3.8 分\n方向夹角 62°\n图书馆 · 载客 4/14\n· 顺路：校车行驶方向与「上车点→目的地」方向夹角仅 62°（≤ 70°）\n2\nA-01\n顺路推荐\n评分 350\n接驾 548 米\n绕行 86 米\n步行 28 米\n到站 2.0 分\n全程 5.6 分\n方向夹角 80°\n图书馆 · 载客 3/10\n· 顺路：剩余路线将经过目的地附近的「学生公寓A区」站（距目的地 0 米）\n3\nC-02\n顺路推荐\n评分 842\n接驾 627 米\n绕行 584 米\n步行 28 米\n到站 2.3 分\n全程 5.9 分\n方向夹角 127°\n图书馆 · 载客 6/12\n· 顺路：剩余路线将经过目的地附近的「学生公寓A区」站（距目的地 0 米）\n其余车辆（不满足硬约束，不可接）\nC-01\n不可接\n评分 2701\n接驾 1377 米\n绕行 1995 米\n步行 28 米\n到站 5.1 分\n全程 8.7 分\n方向夹角 106°\n图书馆 · 载客 2/8\n· 接驾距离 1377 米，超过上限 800 米\n· 车辆已驶过该站，需绕行整圈才能返回\nB-03\n不可接\n评分 3189\n接驾 1556 米\n绕行 1618 米\n步行 28 米\n到站 5.8 分\n全程 9.3 分\n方向夹角 102°\n图书馆 · 满员 14/14\n· 已满员（14/14），不可接\n· 车辆已驶过该站，需绕行整圈才能返回\nB-02\n不可接\n评分 4011\n接驾 2256 米\n绕行 2548 米\n步行 28 米\n到站 8.4 分\n全程 11.9 分\n方向夹角 16°\n图书馆 · 载客 1/10\n· 接驾距离 2256 米，超过上限 800 米\n· 车辆已驶过该站，需绕行整圈才能返回\n还有 4 辆车评分更低，已省略"
+  },
+  "scenario3LineMode": {
+    "ok": true,
+    "msg": "已为你在步行范围内的站点匹配到 3 辆可接送的校车，最佳为 A-01",
+    "info": "1 个：图书馆(28m)",
+    "best": {
+      "name": "B-01",
+      "id": "B-01",
+      "pickup": 56,
+      "detour": 28,
+      "walk": 28,
+      "angle": 62,
+      "score": -190,
+      "onRoute": true,
+      "allowed": true,
+      "status": "载客",
+      "ridePts": 2,
+      "rideDist": 765
+    },
+    "allowed": [
+      {
+        "name": "B-01",
+        "id": "B-01",
+        "pickup": 56,
+        "detour": 28,
+        "walk": 28,
+        "angle": 62,
+        "score": -190,
+        "onRoute": true,
+        "allowed": true,
+        "status": "载客",
+        "ridePts": 2,
+        "rideDist": 765
+      },
+      {
+        "name": "A-01",
+        "id": "A-01",
+        "pickup": 548,
+        "detour": 421,
+        "walk": 28,
+        "angle": 80,
+        "score": 617,
+        "onRoute": true,
+        "allowed": true,
+        "status": "载客",
+        "ridePts": 2,
+        "rideDist": 765
+      },
+      {
+        "name": "C-02",
+        "id": "C-02",
+        "pickup": 627,
+        "detour": 779,
+        "walk": 28,
+        "angle": 127,
+        "score": 999,
+        "onRoute": true,
+        "allowed": true,
+        "status": "载客",
+        "ridePts": 2,
+        "rideDist": 765
+      }
+    ],
+    "rejected": [
+      {
+        "name": "C-01",
+        "id": "C-01",
+        "pickup": 1377,
+        "detour": 1891,
+        "walk": 28,
+        "angle": 106,
+        "score": 2618,
+        "onRoute": true,
+        "allowed": false,
+        "status": "载客",
+        "ridePts": 2,
+        "rideDist": 765
+      },
+      {
+        "name": "B-03",
+        "id": "B-03",
+        "pickup": 1556,
+        "detour": 1767,
+        "walk": 28,
+        "angle": 102,
+        "score": 3308,
+        "onRoute": false,
+        "allowed": false,
+        "status": "满员",
+        "ridePts": 2,
+        "rideDist": 765
+      },
+      {
+        "name": "B-02",
+        "id": "B-02",
+        "pickup": 2256,
+        "detour": 2445,
+        "walk": 28,
+        "angle": 16,
+        "score": 3928,
+        "onRoute": true,
+        "allowed": false,
+        "status": "载客",
+        "ridePts": 2,
+        "rideDist": 765
+      },
+      {
+        "name": "C-03",
+        "id": "C-03",
+        "pickup": 2371,
+        "detour": 2448,
+        "walk": 28,
+        "angle": 48,
+        "score": 4038,
+        "onRoute": true,
+        "allowed": false,
+        "status": "空闲",
+        "ridePts": 2,
+        "rideDist": 765
+      },
+      {
+        "name": "A-04",
+        "id": "A-04",
+        "pickup": 2642,
+        "detour": 3184,
+        "walk": 28,
+        "angle": 106,
+        "score": 4977,
+        "onRoute": true,
+        "allowed": false,
+        "status": "满员",
+        "ridePts": 2,
+        "rideDist": 765
+      },
+      {
+        "name": "A-03",
+        "id": "A-03",
+        "pickup": 3542,
+        "detour": 3710,
+        "walk": 28,
+        "angle": 73,
+        "score": 6801,
+        "onRoute": false,
+        "allowed": false,
+        "status": "载客",
+        "ridePts": 2,
+        "rideDist": 765
+      },
+      {
+        "name": "A-02",
+        "id": "A-02",
+        "pickup": 4342,
+        "detour": 4434,
+        "walk": 28,
+        "angle": 48,
+        "score": 7617,
+        "onRoute": true,
+        "allowed": false,
+        "status": "载客",
+        "ridePts": 2,
+        "rideDist": 765
+      }
+    ],
+    "selected": "B-01",
+    "angleThreshold": 70,
+    "resultText": "🚌 推荐 B-01 · 顺路，接驾距离 56 米，预计绕行 28 米\n上车点：图书馆（步行 28 米），车辆约 0.2 分后到站\n1\nB-01\n顺路推荐\n评分 -190\n接驾 56 米\n绕行 28 米\n步行 28 米\n到站 0.2 分\n全程 3.4 分\n方向夹角 62°\n图书馆 · 载客 4/14\n· 顺路：校车行驶方向与「上车点→目的地」方向夹角仅 62°（≤ 70°）\n2\nA-01\n顺路推荐\n评分 617\n接驾 548 米\n绕行 421 米\n步行 28 米\n到站 2.0 分\n全程 5.2 分\n方向夹角 80°\n图书馆 · 载客 3/10\n· 顺路：剩余路线将经过目的地附近的「学生公寓A区」站（距目的地 0 米）\n3\nC-02\n顺路推荐\n评分 999\n接驾 627 米\n绕行 779 米\n步行 28 米\n到站 2.3 分\n全程 5.5 分\n方向夹角 127°\n图书馆 · 载客 6/12\n· 顺路：剩余路线将经过目的地附近的「学生公寓A区」站（距目的地 0 米）\n其余车辆（不满足硬约束，不可接）\nC-01\n不可接\n评分 2618\n接驾 1377 米\n绕行 1891 米\n步行 28 米\n到站 5.1 分\n全程 8.3 分\n方向夹角 106°\n图书馆 · 载客 2/8\n· 接驾距离 1377 米，超过上限 800 米\n· 车辆已驶过该站，需绕行整圈才能返回\nB-03\n不可接\n评分 3308\n接驾 1556 米\n绕行 1767 米\n步行 28 米\n到站 5.8 分\n全程 9.0 分\n方向夹角 102°\n图书馆 · 满员 14/14\n· 已满员（14/14），不可接\n· 车辆已驶过该站，需绕行整圈才能返回\nB-02\n不可接\n评分 3928\n接驾 2256 米\n绕行 2445 米\n步行 28 米\n到站 8.4 分\n全程 11.5 分\n方向夹角 16°\n图书馆 · 载客 1/10\n· 接驾距离 2256 米，超过上限 800 米\n· 车辆已驶过该站，需绕行整圈才能返回\n还有 4 辆车评分更低，已省略"
+  },
+  "scenario1LineMode": {
+    "ok": true,
+    "msg": "已为你在步行范围内的站点匹配到 3 辆可接送的校车，最佳为 B-01",
+    "info": "1 个：图书馆(85m)",
+    "best": {
+      "name": "B-01",
+      "id": "B-01",
+      "pickup": 56,
+      "detour": 74,
+      "walk": 85,
+      "angle": 111,
+      "score": -137,
+      "onRoute": true,
+      "allowed": true,
+      "status": "载客",
+      "ridePts": 2,
+      "rideDist": 807
+    },
+    "allowed": [
+      {
+        "name": "B-01",
+        "id": "B-01",
+        "pickup": 56,
+        "detour": 74,
+        "walk": 85,
+        "angle": 111,
+        "score": -137,
+        "onRoute": true,
+        "allowed": true,
+        "status": "载客",
+        "ridePts": 2,
+        "rideDist": 807
+      },
+      {
+        "name": "A-01",
+        "id": "A-01",
+        "pickup": 548,
+        "detour": 236,
+        "walk": 85,
+        "angle": 31,
+        "score": 486,
+        "onRoute": true,
+        "allowed": true,
+        "status": "载客",
+        "ridePts": 2,
+        "rideDist": 807
+      },
+      {
+        "name": "C-02",
+        "id": "C-02",
+        "pickup": 627,
+        "detour": 1090,
+        "walk": 85,
+        "angle": 158,
+        "score": 1264,
+        "onRoute": true,
+        "allowed": true,
+        "status": "载客",
+        "ridePts": 2,
+        "rideDist": 807
+      }
+    ],
+    "rejected": [
+      {
+        "name": "C-01",
+        "id": "C-01",
+        "pickup": 1377,
+        "detour": 1781,
+        "walk": 85,
+        "angle": 58,
+        "score": 2547,
+        "onRoute": true,
+        "allowed": false,
+        "status": "载客",
+        "ridePts": 2,
+        "rideDist": 807
+      },
+      {
+        "name": "B-03",
+        "id": "B-03",
+        "pickup": 1556,
+        "detour": 2051,
+        "walk": 85,
+        "angle": 53,
+        "score": 3002,
+        "onRoute": true,
+        "allowed": false,
+        "status": "满员",
+        "ridePts": 2,
+        "rideDist": 807
+      },
+      {
+        "name": "B-02",
+        "id": "B-02",
+        "pickup": 2256,
+        "detour": 2230,
+        "walk": 85,
+        "angle": 33,
+        "score": 3773,
+        "onRoute": true,
+        "allowed": false,
+        "status": "载客",
+        "ridePts": 2,
+        "rideDist": 807
+      },
+      {
+        "name": "C-03",
+        "id": "C-03",
+        "pickup": 2371,
+        "detour": 2348,
+        "walk": 85,
+        "angle": 83,
+        "score": 4525,
+        "onRoute": false,
+        "allowed": false,
+        "status": "空闲",
+        "ridePts": 2,
+        "rideDist": 807
+      },
+      {
+        "name": "A-04",
+        "id": "A-04",
+        "pickup": 2642,
+        "detour": 3018,
+        "walk": 85,
+        "angle": 58,
+        "score": 4862,
+        "onRoute": true,
+        "allowed": false,
+        "status": "满员",
+        "ridePts": 2,
+        "rideDist": 807
+      },
+      {
+        "name": "A-03",
+        "id": "A-03",
+        "pickup": 3542,
+        "detour": 3304,
+        "walk": 85,
+        "angle": 24,
+        "score": 5944,
+        "onRoute": true,
+        "allowed": false,
+        "status": "载客",
+        "ridePts": 2,
+        "rideDist": 807
+      },
+      {
+        "name": "A-02",
+        "id": "A-02",
+        "pickup": 4342,
+        "detour": 4310,
+        "walk": 85,
+        "angle": 83,
+        "score": 8085,
+        "onRoute": false,
+        "allowed": false,
+        "status": "载客",
+        "ridePts": 2,
+        "rideDist": 807
+      }
+    ],
+    "selected": "B-01",
+    "angleThreshold": 60,
+    "resultText": "🚌 推荐 B-01 · 顺路，接驾距离 56 米，预计绕行 74 米\n上车点：图书馆（步行 85 米），车辆约 0.2 分后到站\n1\nB-01\n顺路推荐\n评分 -137\n接驾 56 米\n绕行 74 米\n步行 85 米\n到站 0.2 分\n全程 4.3 分\n方向夹角 111°\n图书馆 · 载客 4/14\n· 顺路：剩余路线将经过目的地附近的「南门」站（距目的地 0 米）\n2\nA-01\n顺路推荐\n评分 486\n接驾 548 米\n绕行 236 米\n步行 85 米\n到站 2.0 分\n全程 6.1 分\n方向夹角 31°\n图书馆 · 载客 3/10\n· 顺路：剩余路线将经过目的地附近的「南门」站（距目的地 0 米）\n3\nC-02\n顺路推荐\n评分 1264\n接驾 627 米\n绕行 1090 米\n步行 85 米\n到站 2.3 分\n全程 6.4 分\n方向夹角 158°\n图书馆 · 载客 6/12\n· 顺路：剩余路线将经过目的地附近的「南门」站（距目的地 0 米）\n其余车辆（不满足硬约束，不可接）\nC-01\n不可接\n评分 2547\n接驾 1377 米\n绕行 1781 米\n步行 85 米\n到站 5.1 分\n全程 9.2 分\n方向夹角 58°\n图书馆 · 载客 2/8\n· 接驾距离 1377 米，超过上限 800 米\n· 车辆已驶过该站，需绕行整圈才能返回\nB-03\n不可接\n评分 3002\n接驾 1556 米\n绕行 2051 米\n步行 85 米\n到站 5.8 分\n全程 9.8 分\n方向夹角 53°\n图书馆 · 满员 14/14\n· 已满员（14/14），不可接\n· 车辆已驶过该站，需绕行整圈才能返回\nB-02\n不可接\n评分 3773\n接驾 2256 米\n绕行 2230 米\n步行 85 米\n到站 8.4 分\n全程 12.4 分\n方向夹角 33°\n图书馆 · 载客 1/10\n· 接驾距离 2256 米，超过上限 800 米\n· 车辆已驶过该站，需绕行整圈才能返回\n还有 4 辆车评分更低，已省略"
+  },
+  "scenario4": {
+    "ok": false,
+    "msg": "附近 100 米内无可用站点，请调整位置或由开发者添加站点",
+    "info": "100 米内无可用站点",
+    "best": null,
+    "allowed": [],
+    "rejected": [],
+    "selected": null,
+    "angleThreshold": 60,
+    "resultText": "附近 100 米内无可用站点，请调整位置或由开发者添加站点"
+  },
+  "devStation": {
+    "count": 15,
+    "newName": "验收新站",
+    "isCustom": true,
+    "inSelect": true,
+    "inList": true,
+    "badge": true,
+    "hint": "开发者模式：点击地图添加站点",
+    "msg": "已添加站点，可立即用于上车点搜索与目的地选择"
+  },
+  "devStationWalk": "1 个：验收新站(11m)",
+  "apiMatchRoad": {
+    "best": "B-01",
+    "busId": "B-01",
+    "detour": 111,
+    "ridePts": 4,
+    "mode": 1,
+    "roads": null
+  },
+  "summary": {
+    "total": 49,
+    "passed": 49,
+    "failed": 0,
+    "checks": [
+      {
+        "name": "C++ 引擎服务健康检查 /api/health",
+        "ok": true,
+        "detail": "{\"ok\":true,\"engine\":\"c++\",\"version\":\"1.1.0\"}"
+      },
+      {
+        "name": "页面由 C++ 服务托管并启动完成（#fatal 未触发）",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "地图左上角有 + / − 缩放控件",
+        "ok": true,
+        "detail": "+ −"
+      },
+      {
+        "name": "车辆 10 辆",
+        "ok": true,
+        "detail": "world.buses=10"
+      },
+      {
+        "name": "站点 14 个",
+        "ok": true,
+        "detail": "world.stations=14"
+      },
+      {
+        "name": "地图上渲染出 10 个车辆图钉",
+        "ok": true,
+        "detail": "DOM=10"
+      },
+      {
+        "name": "目的地下拉框 14 个站点选项",
+        "ok": true,
+        "detail": "options=14"
+      },
+      {
+        "name": "开发者站点列表 14 行（每行含改名/移此/删除）",
+        "ok": true,
+        "detail": "rows=14"
+      },
+      {
+        "name": "路网图层：14 个节点 / 20 条边（40 条线段含内芯）",
+        "ok": true,
+        "detail": "14/20 lines=40"
+      },
+      {
+        "name": "距离口径默认 = 路网（distanceMode=1，按钮高亮）",
+        "ok": true,
+        "detail": "mode=1 active=1"
+      },
+      {
+        "name": "真实点击地图设置了「我的位置」",
+        "ok": true,
+        "detail": "fired"
+      },
+      {
+        "name": "步行圈吸附到图书馆(≈85m)",
+        "ok": true,
+        "detail": "1 个：图书馆(85m)"
+      },
+      {
+        "name": "推荐车辆 B-01",
+        "ok": true,
+        "detail": "B-01"
+      },
+      {
+        "name": "可接前三名顺序 B-01 → A-01 → C-02",
+        "ok": true,
+        "detail": "B-01,A-01,C-02"
+      },
+      {
+        "name": "接驾距离 56 / 548 / 627 m",
+        "ok": true,
+        "detail": "56/548/627"
+      },
+      {
+        "name": "绕行距离 111 / 226 / 1253 m（按路网）",
+        "ok": true,
+        "detail": "111/226/1253"
+      },
+      {
+        "name": "评分 -107 / 479 / 1395",
+        "ok": true,
+        "detail": "-107/479/1395"
+      },
+      {
+        "name": "三辆均标「顺路推荐」",
+        "ok": true,
+        "detail": "true,true,true"
+      },
+      {
+        "name": "行程段走真实路网：沿路折线 > 2 点、里程按路网（973m）",
+        "ok": true,
+        "detail": "pts=4 dist=973"
+      },
+      {
+        "name": "步行圈吸附到食堂广场(≈60m)",
+        "ok": true,
+        "detail": "1 个：食堂广场(60m)"
+      },
+      {
+        "name": "可接车辆只有 1 辆且为 B-02",
+        "ok": true,
+        "detail": "B-02"
+      },
+      {
+        "name": "B-02 接驾 744 / 绕行 1226 / 评分 1450（按路网）",
+        "ok": true,
+        "detail": "744/1226/1450"
+      },
+      {
+        "name": "B-03 接驾仅 44m 但满员不可接",
+        "ok": true,
+        "detail": "pickup=44 满员"
+      },
+      {
+        "name": "B-03 卡片同时带「不可接」「距离最近」「已满员（14/14）」",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "A-04 同样满员被拒（接驾 715m，10/10）",
+        "ok": true,
+        "detail": "pickup=715"
+      },
+      {
+        "name": "步行圈吸附到图书馆(≈28m)",
+        "ok": true,
+        "detail": "1 个：图书馆(28m)"
+      },
+      {
+        "name": "可接前三名顺序 A-01 → C-02 → B-01",
+        "ok": true,
+        "detail": "A-01,C-02,B-01"
+      },
+      {
+        "name": "B-01 接驾 56 / 绕行 0 / 夹角 62° / 评分 337（按路网）",
+        "ok": true,
+        "detail": "56/0/62/337"
+      },
+      {
+        "name": "B-01 判为「不顺路·近距可接」，评分最低却排第 3",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "夹角阈值输入框 60→70 已生效（服务端 params=70）",
+        "ok": true,
+        "detail": "angleThreshold=70"
+      },
+      {
+        "name": "B-01 翻成「顺路推荐」，评分 337→-213（路网口径）",
+        "ok": true,
+        "detail": "onRoute=true score=-213"
+      },
+      {
+        "name": "B-01 排名从第 3 跳到第 1，地图高亮同步",
+        "ok": true,
+        "detail": "B-01,A-01,C-02"
+      },
+      {
+        "name": "调参后无需重新呼叫（原结果自动重算）",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "切到直线口径：distanceMode=0，原结果自动重算",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "直线口径：场景三 B-01 绕行回到 28m、评分 -190",
+        "ok": true,
+        "detail": "detour=28 score=-190"
+      },
+      {
+        "name": "直线口径：行程折线退化为 2 点（站点→目的地直线）",
+        "ok": true,
+        "detail": "2,2,2"
+      },
+      {
+        "name": "直线口径：按钮高亮切到「直线距离」且提示文案更新",
+        "ok": true,
+        "detail": "0 / 对照口径：接驾 / 绕行 / 行程按两点直线距离计算（旧版行为）"
+      },
+      {
+        "name": "直线口径：场景一绕行 74 / 236 / 1090、评分 -137 / 486 / 1264（复现旧版行为）",
+        "ok": true,
+        "detail": "74/-137 236/486 1090/1264"
+      },
+      {
+        "name": "切回路网口径：distanceMode=1",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "步行圈提示「100 米内无可用站点」",
+        "ok": true,
+        "detail": "100 米内无可用站点"
+      },
+      {
+        "name": "呼叫提示「附近 100 米内无可用站点…」",
+        "ok": true,
+        "detail": "附近 100 米内无可用站点，请调整位置或由开发者添加站点"
+      },
+      {
+        "name": "无候选车辆（不崩溃）",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "开发者模式提示切换为「点击地图添加站点」",
+        "ok": true,
+        "detail": "开发者模式：点击地图添加站点"
+      },
+      {
+        "name": "点击地图新增站点成功（14→15 个，名称=验收新站）",
+        "ok": true,
+        "detail": "15 / 验收新站 / mouse"
+      },
+      {
+        "name": "新站点立刻出现在目的地下拉框",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "新站点出现在开发者列表并带「新增」徽章",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "站在新站 10m 内：新站点进入步行圈候选",
+        "ok": true,
+        "detail": "1 个：验收新站(11m)"
+      },
+      {
+        "name": "页面调用 /api/match 直算 = B-01（路网口径）",
+        "ok": true,
+        "detail": "B-01 mode=1"
+      },
+      {
+        "name": "服务端直算路网：B-01 绕行 111m、行程折线 > 2 点",
+        "ok": true,
+        "detail": "detour=111 pts=4"
+      }
+    ],
+    "shots": [
+      "_ui-0-initial.png",
+      "_ui-1-scenario1-onroute.png",
+      "_ui-2-scenario2-full.png",
+      "_ui-3-scenario3-offroute.png",
+      "_ui-4-scenario3-threshold70.png",
+      "_ui-7-line-mode.png",
+      "_ui-8-line-scenario1.png",
+      "_ui-5-no-station.png",
+      "_ui-6-dev-station.png"
+    ]
+  }
+}

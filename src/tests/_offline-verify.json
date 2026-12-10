@@ -1,0 +1,433 @@
+{
+  "when": "2026-12-08T07:36:03.746Z",
+  "page": "campus-bus-offline.html",
+  "passed": 84,
+  "total": 84,
+  "results": [
+    {
+      "name": "单文件版加载成功（无致命错误层）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "页面没有外链 app.js / vendor 脚本",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "校区数据：南昌大学前湖校区",
+      "ok": true,
+      "detail": "南昌大学前湖校区"
+    },
+    {
+      "name": "网页标题含校区名",
+      "ok": true,
+      "detail": "南昌大学前湖校区 · 校园校车呼叫"
+    },
+    {
+      "name": "站点 25 个（真实校园站点，来自 web/data/ncuh-campus.json）",
+      "ok": true,
+      "detail": "25"
+    },
+    {
+      "name": "车辆 10 辆（数据文件自带车表）",
+      "ok": true,
+      "detail": "10"
+    },
+    {
+      "name": "模拟路网 25 节点 / 25 边",
+      "ok": true,
+      "detail": "25/25"
+    },
+    {
+      "name": "站点均为真实校园地标（21 个）",
+      "ok": true,
+      "detail": "missing="
+    },
+    {
+      "name": "无站点落在前湖迎宾馆附近（最近 309 m：正气广场）",
+      "ok": true,
+      "detail": "309m"
+    },
+    {
+      "name": "默认距离口径 = 路网（1）",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "默认底图 = 天地图",
+      "ok": true,
+      "detail": "tdt"
+    },
+    {
+      "name": "地图缩放控件 +/− 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "天地图 = 矢量 + 注记两层",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "天地图底图瓦片已加载（联网可用）",
+      "ok": true,
+      "detail": "5"
+    },
+    {
+      "name": "路网图层已绘制（25 边 × 双层线）",
+      "ok": true,
+      "detail": "50"
+    },
+    {
+      "name": "场景一：ok=true",
+      "ok": true,
+      "detail": "actual=true"
+    },
+    {
+      "name": "场景一：最佳车辆 A-01",
+      "ok": true,
+      "detail": "A-01"
+    },
+    {
+      "name": "场景一：接驾 384.29 m/分",
+      "ok": true,
+      "detail": "384.29"
+    },
+    {
+      "name": "场景一：绕行 568.38 m/分",
+      "ok": true,
+      "detail": "568.38"
+    },
+    {
+      "name": "场景一：评分 571.08 m/分",
+      "ok": true,
+      "detail": "571.08"
+    },
+    {
+      "name": "场景一：行程 1860.27 m/分",
+      "ok": true,
+      "detail": "1860.27"
+    },
+    {
+      "name": "场景一：顺路判定一致",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "name": "场景一：方向夹角 123.2°",
+      "ok": true,
+      "detail": "123.2"
+    },
+    {
+      "name": "场景一：候选排序与服务版一致",
+      "ok": true,
+      "detail": "A-01,B-02,B-01,C-02,C-01,B-03,C-03,A-04,A-03,A-02"
+    },
+    {
+      "name": "场景一：可接车辆数 1",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "场景一：行程折线点数与服务版一致（6）",
+      "ok": true,
+      "detail": "6"
+    },
+    {
+      "name": "场景一：推荐理由文案与服务版一致",
+      "ok": true,
+      "detail": "顺路：剩余路线将经过目的地附近的「医学院白帆广场」站（距目的地 0 "
+    },
+    {
+      "name": "场景二：ok=true",
+      "ok": true,
+      "detail": "actual=true"
+    },
+    {
+      "name": "场景二：最佳车辆 C-01",
+      "ok": true,
+      "detail": "C-01"
+    },
+    {
+      "name": "场景二：接驾 427.89 m/分",
+      "ok": true,
+      "detail": "427.89"
+    },
+    {
+      "name": "场景二：绕行 583.59 m/分",
+      "ok": true,
+      "detail": "583.59"
+    },
+    {
+      "name": "场景二：评分 625.36 m/分",
+      "ok": true,
+      "detail": "625.36"
+    },
+    {
+      "name": "场景二：行程 743.72 m/分",
+      "ok": true,
+      "detail": "743.72"
+    },
+    {
+      "name": "场景二：顺路判定一致",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "name": "场景二：方向夹角 9.8°",
+      "ok": true,
+      "detail": "9.8"
+    },
+    {
+      "name": "场景二：候选排序与服务版一致",
+      "ok": true,
+      "detail": "C-01,B-03,B-02,C-03,A-01,C-02,A-02,A-03,B-01,A-04"
+    },
+    {
+      "name": "场景二：可接车辆数 1",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "场景二：行程折线点数与服务版一致（2）",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "场景二：推荐理由文案与服务版一致",
+      "ok": true,
+      "detail": "顺路：校车行驶方向与「上车点→目的地」方向夹角仅 10°（≤ 60°"
+    },
+    {
+      "name": "场景三：ok=true",
+      "ok": true,
+      "detail": "actual=true"
+    },
+    {
+      "name": "场景三：最佳车辆 C-02",
+      "ok": true,
+      "detail": "C-02"
+    },
+    {
+      "name": "场景三：接驾 598.67 m/分",
+      "ok": true,
+      "detail": "598.67"
+    },
+    {
+      "name": "场景三：绕行 155 m/分",
+      "ok": true,
+      "detail": "155"
+    },
+    {
+      "name": "场景三：评分 473.26 m/分",
+      "ok": true,
+      "detail": "473.26"
+    },
+    {
+      "name": "场景三：行程 1098.4 m/分",
+      "ok": true,
+      "detail": "1098.4"
+    },
+    {
+      "name": "场景三：顺路判定一致",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "name": "场景三：方向夹角 10.2°",
+      "ok": true,
+      "detail": "10.2"
+    },
+    {
+      "name": "场景三：候选排序与服务版一致",
+      "ok": true,
+      "detail": "C-02,C-01,C-03,B-01,A-02,A-03,B-03,B-02,A-01,A-04"
+    },
+    {
+      "name": "场景三：可接车辆数 4",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "场景三：行程折线点数与服务版一致（2）",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "场景三：推荐理由文案与服务版一致",
+      "ok": true,
+      "detail": "顺路：校车行驶方向与「上车点→目的地」方向夹角仅 10°（≤ 60°"
+    },
+    {
+      "name": "阈值 70：ok=true",
+      "ok": true,
+      "detail": "actual=true"
+    },
+    {
+      "name": "阈值 70：最佳车辆 B-01",
+      "ok": true,
+      "detail": "B-01"
+    },
+    {
+      "name": "阈值 70：接驾 135.06 m/分",
+      "ok": true,
+      "detail": "135.06"
+    },
+    {
+      "name": "阈值 70：绕行 65.55 m/分",
+      "ok": true,
+      "detail": "65.55"
+    },
+    {
+      "name": "阈值 70：评分 -79.05 m/分",
+      "ok": true,
+      "detail": "-79.05"
+    },
+    {
+      "name": "阈值 70：行程 1098.4 m/分",
+      "ok": true,
+      "detail": "1098.4"
+    },
+    {
+      "name": "阈值 70：顺路判定一致",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "name": "阈值 70：方向夹角 62°",
+      "ok": true,
+      "detail": "62"
+    },
+    {
+      "name": "阈值 70：候选排序与服务版一致",
+      "ok": true,
+      "detail": "B-01,C-02,C-01,C-03,A-02,A-03,B-03,B-02,A-01,A-04"
+    },
+    {
+      "name": "阈值 70：可接车辆数 4",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "阈值 70：行程折线点数与服务版一致（2）",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "阈值 70：推荐理由文案与服务版一致",
+      "ok": true,
+      "detail": "顺路：校车行驶方向与「上车点→目的地」方向夹角仅 62°（≤ 70°"
+    },
+    {
+      "name": "阈值 70 后最佳车辆翻转为最终答案",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "阈值 70 后最佳车辆确为「近距不顺路」那辆",
+      "ok": true,
+      "detail": "B-01"
+    },
+    {
+      "name": "直线口径：ok=true",
+      "ok": true,
+      "detail": "actual=true"
+    },
+    {
+      "name": "直线口径：最佳车辆 A-01",
+      "ok": true,
+      "detail": "A-01"
+    },
+    {
+      "name": "直线口径：接驾 384.29 m/分",
+      "ok": true,
+      "detail": "384.29"
+    },
+    {
+      "name": "直线口径：绕行 551.69 m/分",
+      "ok": true,
+      "detail": "551.69"
+    },
+    {
+      "name": "直线口径：评分 557.72 m/分",
+      "ok": true,
+      "detail": "557.72"
+    },
+    {
+      "name": "直线口径：行程 1394.11 m/分",
+      "ok": true,
+      "detail": "1394.11"
+    },
+    {
+      "name": "直线口径：顺路判定一致",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "name": "直线口径：方向夹角 123.2°",
+      "ok": true,
+      "detail": "123.2"
+    },
+    {
+      "name": "直线口径：候选排序与服务版一致",
+      "ok": true,
+      "detail": "A-01,B-02,B-01,C-02,C-01,B-03,C-03,A-04,A-03,A-02"
+    },
+    {
+      "name": "直线口径：可接车辆数 1",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "直线口径：行程折线点数与服务版一致（2）",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "直线口径：推荐理由文案与服务版一致",
+      "ok": true,
+      "detail": "顺路：剩余路线将经过目的地附近的「医学院白帆广场」站（距目的地 0 "
+    },
+    {
+      "name": "直线口径下页面口径显示为「直线」",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "底图切换到 tdtsat",
+      "ok": true,
+      "detail": "tdtsat"
+    },
+    {
+      "name": "底图切换到 osm",
+      "ok": true,
+      "detail": "osm"
+    },
+    {
+      "name": "底图切换到 esri",
+      "ok": true,
+      "detail": "esri"
+    },
+    {
+      "name": "底图切换到 tdt",
+      "ok": true,
+      "detail": "tdt"
+    },
+    {
+      "name": "切换底图后瓦片仍然加载",
+      "ok": true,
+      "detail": "60"
+    },
+    {
+      "name": "参数改动后重新呼叫结果一致",
+      "ok": true,
+      "detail": "A-01 / 571.08"
+    }
+  ],
+  "screenshots": [
+    "tests/_offline-0-initial.png",
+    "tests/_offline-1-scenario1.png",
+    "tests/_offline-2-line-mode.png"
+  ]
+}
