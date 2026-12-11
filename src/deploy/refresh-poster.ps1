@@ -1,8 +1,8 @@
 ﻿# refresh-poster.ps1 - regenerate QR code -> poster PNG -> poster PDF after public URL changes
 $ErrorActionPreference = 'SilentlyContinue'
-$py   = 'C:\Users\USER\AppData\Local\Programs\Python\Python312\python.exe'
-$node = 'C:\Users\USER\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe'
-$docs = 'D:\campus-bus\campus-bus\docs'
+$py   = 'python'
+$node = 'node'
+$docs = 'D:\campus-bus\docs'
 $ts = Get-Date -Format 'HH:mm:ss'
 if ((Test-Path $py) -and (Test-Path (Join-Path $docs 'tools\make-qr-public.py'))) {
   $o = & $py (Join-Path $docs 'tools\make-qr-public.py') 2>&1
