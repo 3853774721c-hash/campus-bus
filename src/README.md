@@ -95,7 +95,7 @@ stop.bat               :: 停止服务
 
 **只想看网页 / 想发给别人看**：直接双击 `web\campus-bus-offline.html`（离线单文件版，双击即开，不需要服务、不需要命令行；数字与服务版一致）。
 
-**公网在线演示（阿里云服务器代理版，tk 不出现在浏览器）**：**http://114.55.27.142/** —— 服务器上跑 `deploy/tile-proxy/server.js`，同时托管「服务器代理版」页面（`node tools\build-offline.cjs --proxy` 生成）和天地图瓦片转发，tk 只在服务器 `tile-proxy.env` 里。部署脚本/步骤见 [`deploy\aliyun\README.md`](deploy/aliyun/README.md)。另有 GitHub Pages 旧地址 **https://USER74721c-hash.github.io/campus-bus/**，现已改为自动跳转到该服务器地址的跳转页（旧静态演示页已下架，页面源码与仓库历史中都不再有 tk）。
+**公网在线演示（阿里云服务器代理版，tk 不出现在浏览器）**：**http://114.55.27.142/** —— 服务器上跑 `deploy/tile-proxy/server.js`，同时托管「服务器代理版」页面（`node tools\build-offline.cjs --proxy` 生成）和天地图瓦片转发，tk 只在服务器 `tile-proxy.env` 里。部署脚本/步骤见 [`deploy\aliyun\README.md`](deploy/aliyun/README.md)。另有 GitHub Pages 旧地址 **https://3853774721c-hash.github.io/campus-bus/**，现已改为自动跳转到该服务器地址的跳转页（旧静态演示页已下架，页面源码与仓库历史中都不再有 tk）。
 
 **部署成常驻服务（开机自启、局域网可访问）**：管理员运行
 
